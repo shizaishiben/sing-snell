@@ -12,6 +12,7 @@ import (
 	"time"
 
 	snell "github.com/sagernet/sing-snell"
+	"github.com/sagernet/sing-snell/internal/closewatch"
 	"github.com/sagernet/sing-snell/snellv4"
 	"github.com/sagernet/sing-snell/snellv5"
 	"github.com/sagernet/sing-snell/snellv6"
@@ -223,12 +224,12 @@ func (h *authenticatedWatchEchoHandler) NewConnectionEx(ctx context.Context, con
 			h.errs <- err
 			return
 		}
-		if _, ok := conn.(N.CloseNotifier); !ok {
-			retErr = errors.New("multi-PSK reuse connection does not implement network.CloseNotifier")
+		if _, ok := conn.(closewatch.CloseNotifier); !ok {
+			retErr = errors.New("multi-PSK reuse connection does not implement closewatch.CloseNotifier")
 			h.errs <- retErr
 			return
 		}
-		if stop := N.NotifyClose(conn, func() {}); stop != nil {
+		if stop := closewatch.NotifyClose(conn, func() {}); stop != nil {
 			defer stop()
 		}
 		if _, err = conn.Write(data); err != nil {

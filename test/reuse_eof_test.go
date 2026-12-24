@@ -199,7 +199,7 @@ func (h *relayEchoHandler) NewConnectionEx(_ context.Context, conn net.Conn, _ M
 			h.errs <- err
 			return
 		}
-		relay := bufio.NewConnRelay(conn, backend, onClose)
+		relay := newTestConnRelay(conn, backend, onClose)
 		go func() {
 			_, copyErr := bufio.Copy(backend, conn)
 			relay.Finish(false, copyErr)

@@ -5,7 +5,7 @@ go 1.25.0
 require (
 	github.com/docker/docker v28.5.2+incompatible
 	github.com/opencontainers/image-spec v1.1.1
-	github.com/sagernet/sing v0.9.7-0.20261221041315-4600cb2a55be
+	github.com/sagernet/sing v0.9.7-0.20261215065025-7151e5119da6
 	github.com/sagernet/sing-snell v0.0.0
 	github.com/stretchr/testify v1.11.1
 	golang.org/x/crypto v0.42.0

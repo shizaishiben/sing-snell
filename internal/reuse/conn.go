@@ -8,6 +8,7 @@ import (
 	"sync"
 	"sync/atomic"
 
+	"github.com/sagernet/sing-snell/internal/closewatch"
 	"github.com/sagernet/sing/common"
 	E "github.com/sagernet/sing/common/exceptions"
 	N "github.com/sagernet/sing/common/network"
@@ -45,7 +46,7 @@ func (w *watch) read(conn net.Conn) {
 		w.cancel()
 		return
 	}
-	if stop := N.NotifyClose(conn, w.cancel); stop != nil {
+	if stop := closewatch.NotifyClose(conn, w.cancel); stop != nil {
 		context.AfterFunc(w.ctx, stop)
 	}
 }
